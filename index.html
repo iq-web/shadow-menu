@@ -120,7 +120,7 @@ main{position:relative;z-index:1}
 .bare .first{margin-top:22px}
 .vacant .hero{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .vacant .foot{padding-top:44px;padding-bottom:60px}
-.vacant .say p{max-width:26ch;margin:8px auto 0}
+.vacant .say p{display:block;max-width:26ch;margin:8px auto 0;text-wrap:balance}
 
 /* lights on */
 .boot .shade img{opacity:0;animation:lit .9s .55s ease-out forwards}
@@ -389,6 +389,7 @@ main{position:relative;z-index:1}
   .say{grid-area:2/1;align-self:end;margin:0;padding:0;text-align:start}
   .say h1{font-size:min(5.900vw,15svh,86px)}
   .say p{font-size:min(2.200vw,5svh,22px)}
+  .vacant .say p{margin-inline:0}
   .first{grid-area:3/1;margin:18px 0 0;padding:0;max-width:420px}
   .ring{grid-area:2/2/4/2;align-self:end;margin:0}
 }

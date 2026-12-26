@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-6SrxyQ5susSdpnmNwphLc0Bg84b4bBmr9LmlRMtHGgo=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-x2EAdaMwHV1GMblsn60hnl2Ch87NFAgqRA+93LUd2NI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-6SrxyQ5susSdpnmNwphLc0Bg84b4bBmr9LmlRMtHGgo=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-qLXTXSlwut3pE+xBZLo25T6U9CsuJvFbcIydxIqloz4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | إدارة المنيو</title>
 <meta name="robots" content="noindex">
@@ -115,7 +115,7 @@ main{position:relative;z-index:1}
 .bare .first{margin-top:22px}
 .vacant .hero{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .vacant .foot{padding-top:44px;padding-bottom:60px}
-.vacant .say p{max-width:26ch;margin:8px auto 0}
+.vacant .say p{display:block;max-width:26ch;margin:8px auto 0;text-wrap:balance}
 
 /* lights on */
 .boot .shade img{opacity:0;animation:lit .9s .55s ease-out forwards}
@@ -384,6 +384,7 @@ main{position:relative;z-index:1}
   .say{grid-area:2/1;align-self:end;margin:0;padding:0;text-align:start}
   .say h1{font-size:min(5.900vw,15svh,86px)}
   .say p{font-size:min(2.200vw,5svh,22px)}
+  .vacant .say p{margin-inline:0}
   .first{grid-area:3/1;margin:18px 0 0;padding:0;max-width:420px}
   .ring{grid-area:2/2/4/2;align-self:end;margin:0}
 }
@@ -801,7 +802,7 @@ const figure = () => { const e = svg(`<defs><radialGradient id="ey"><stop offset
 const card = (...kids) => { document.body.classList.add('locked'); open_ = false; $('#view').replaceChildren(h('div', {class: 'gate'}, figure(), h('div', {class: 'pane glass'}, kids))); };
 // a password field with an eye: the Shadow looks away while you type it hidden
 function secret(hint, kind) {
-  const f = h('input', {class: 'field', type: 'password', dir: 'ltr', autocomplete: kind, placeholder: hint, 'aria-label': hint, maxlength: '100', autocapitalize: 'off', spellcheck: 'false'}), hush = () => $('.gate')?.classList.toggle('hush', f.type === 'password' && document.activeElement === f);
+  const f = h('input', {class: 'field', type: 'password', dir: 'ltr', autocomplete: kind, placeholder: `\u2067${hint}\u2069`, 'aria-label': hint, maxlength: '100', autocapitalize: 'off', spellcheck: 'false'}), hush = () => $('.gate')?.classList.toggle('hush', f.type === 'password' && document.activeElement === f);
   f.onfocus = hush; f.onblur = hush;
   const b = h('button', {class: 'spy', type: 'button', 'aria-label': 'شوف كلمة السر', 'aria-pressed': 'false', onclick: () => { const on = f.type === 'password'; f.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', on); f.focus(); hush(); }}, ic('eye'));
   return Object.assign(h('div', {class: 'word'}, f, b), {f});
