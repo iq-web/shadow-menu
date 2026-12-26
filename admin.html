@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-Drp3XaYh/XDNuzsfTpv9IPcO42PDo+eyrjYX4FKemKI=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-VaHlypuPtZY2VE+jzHtSsXh6/2LltKcN7cLkoX5EoKA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-6SrxyQ5susSdpnmNwphLc0Bg84b4bBmr9LmlRMtHGgo=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-x2EAdaMwHV1GMblsn60hnl2Ch87NFAgqRA+93LUd2NI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | إدارة المنيو</title>
 <meta name="robots" content="noindex">
@@ -635,7 +635,7 @@ function roll(el, n) {
   el.dataset.v = s; el.setAttribute('aria-label', s);
   if (el.childElementCount !== s.length || [...s].some((c, i) => /\d/.test(c) !== el.children[i].classList.contains('dg')))
     el.replaceChildren(...[...s].map(c => /\d/.test(c) ? h('i', {class: 'dg'}, h('b', {}, [...'0123456789'].map(d => h('u', {}, d)))) : h('i', {class: 'cm'}, c)));
-  requestAnimationFrame(() => [...s].forEach((c, i) => { if (/\d/.test(c) && el.children[i]) el.children[i].firstChild.style.transform = `translateY(${-c * 10}%)`; }));
+  requestAnimationFrame(() => [...s].forEach((c, i) => { const wheel = el.children[i]?.firstChild; if (/\d/.test(c) && wheel?.style) wheel.style.transform = `translateY(${-c * 10}%)`; }));
 }
 
 let toasting;
@@ -748,6 +748,7 @@ function mixList(b, m, t) {
 const merge = (b, m, t) => ({...t, shop: mix(b.shop, m.shop, t.shop), ...Object.fromEntries(['places', 'cats', 'items', 'offers'].map(k => [k, mixList(b[k], m[k], t[k])]))});
 // takes over a menu without swapping the objects that the open page holds
 function into(n) {
+  n = structuredClone(n); // a merged menu shares objects with this page, and those are emptied below
   const fill = (o, v) => { for (const k of Object.keys(o)) delete o[k]; return Object.assign(o, structuredClone(v)); };
   fill(D.shop, n.shop);
   for (const k of ['places', 'cats', 'items', 'offers']) { const was = new Map(D[k].map(x => [x.id, x])); D[k] = n[k].map(x => was.has(x.id) ? fill(was.get(x.id), x) : structuredClone(x)); }
@@ -823,7 +824,7 @@ async function load() {
   try {
     const m = await ask('menu'), d = mem.get('draft', null);
     ver = m.ver; base = m.data; D = structuredClone(m.data);
-    if (d?.data?.v === BLANK.v && d.base) { D = merge(d.base, d.data, m.data); dirty = true; } // changes that had not arrived last time
+    if (d?.data?.v === BLANK.v && d.base) { D = structuredClone(merge(d.base, d.data, m.data)); dirty = true; } // changes that had not arrived last time
     document.body.classList.remove('locked'); open_ = true; view(); scrollTo(0, 0); if (dirty) push();
   } catch (e) {
     if (e.code === 'out') { key = null; mem.set('key', null); return gate(); }

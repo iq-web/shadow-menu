@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-Drp3XaYh/XDNuzsfTpv9IPcO42PDo+eyrjYX4FKemKI=' 'sha256-RARvgFtwJo1ChsEI95mDOEk3VA143jf2/q0WVOrwKVQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-6SrxyQ5susSdpnmNwphLc0Bg84b4bBmr9LmlRMtHGgo=' 'sha256-RARvgFtwJo1ChsEI95mDOEk3VA143jf2/q0WVOrwKVQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -528,7 +528,7 @@ function roll(el, n) {
   el.dataset.v = s; el.setAttribute('aria-label', s);
   if (el.childElementCount !== s.length || [...s].some((c, i) => /\d/.test(c) !== el.children[i].classList.contains('dg')))
     el.replaceChildren(...[...s].map(c => /\d/.test(c) ? h('i', {class: 'dg'}, h('b', {}, [...'0123456789'].map(d => h('u', {}, d)))) : h('i', {class: 'cm'}, c)));
-  requestAnimationFrame(() => [...s].forEach((c, i) => { if (/\d/.test(c) && el.children[i]) el.children[i].firstChild.style.transform = `translateY(${-c * 10}%)`; }));
+  requestAnimationFrame(() => [...s].forEach((c, i) => { const wheel = el.children[i]?.firstChild; if (/\d/.test(c) && wheel?.style) wheel.style.transform = `translateY(${-c * 10}%)`; }));
 }
 
 let toasting;
